@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Track repairs and show customers exactly what changed.">
+<title>FixTrail · Repair studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=Source+Serif+4:ital,wght@1,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="glass.css">
+<script src="app.js?v=accounts-2" defer></script>
+<script defer src="scan.js?v=accounts-2"></script>
+<script src="account.js?v=accounts-2" defer></script>
+</head>
+<body>
+<header class="bar"><div class="bar-inner"><a class="brand" href="./"><span class="mark" aria-hidden="true">&#10035;</span> FixTrail<span class="brand-dot">.</span></a><div class="actions"><a class="heroLink liquid-glass studio-only" href="#workshop">Workshop</a><button class="quiet" id="backToStudio" hidden>Open studio</button><button class="quiet studio-only" id="share">Share repair</button><button class="primary studio-only" id="newRepair">+ New repair</button><div class="studio-only accountNav"><button type="button" id="loginButton" class="quiet">Sign in</button>
+<span id="accountIdentity" hidden><span id="accountName"></span><button id="logoutButton" type="button" class="quiet">Sign out</button></span></div></div></div></header>
+<main>
+<section class="studio-only" id="scanner">
+<div class="scanGrid">
+  <video id="heroVideo" class="heroVideo" muted loop playsinline preload="none" aria-hidden="true"
+    data-source="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260315_073750_51473149-4350-4920-ae24-c8214286f323.mp4"></video>
+  <div class="scanText liquid-glass-strong">
+    <div class="heroText">
+      <p class="kicker">FIXTRAIL / PHOTO ASSESSMENT</p>
+      <h1>From damage<br>to a <em>repair plan.</em></h1>
+      <p>Upload one product photo to identify visible damage, see repair steps and compare replacement costs in rupees.</p>
+      <div class="uploadAction">
+        <label class="pick liquid-glass-strong">
+          <span class="uploadGlyph" aria-hidden="true">&#8593;</span>
+          <span id="uploadLabel">Upload product photo</span>
+          <input type="file" accept="image/*" id="damage" aria-label="Upload product photo">
+        </label>
+      </div>
+      <p class="small" role="status" id="feedback"></p>
+    </div>
+    <p class="photoTip">Use a well-lit close-up of the damaged area.</p>
+  </div>
+  <div class="scanSide">
+    <button class="motionControl liquid-glass" id="videoToggle" type="button" hidden>Pause background</button>
+    <figure class="uploadFigure liquid-glass-strong" id="uploadFigure" hidden>
+      <img id="uploadPreview" alt="Uploaded product photo">
+      <figcaption>Uploaded product photo</figcaption>
+    </figure>
+    <section class="featureShelf liquid-glass" id="featureShelf" aria-label="What the assessment includes">
+      <div class="featureRow">
+        <div class="liquid-glass"><h2>Repair steps</h2><p>From inspection through final checks.</p></div>
+        <div class="liquid-glass"><h2>Part estimates</h2><p>Compare brands and estimated costs in rupees.</p></div>
+      </div>
+      <a class="workshopCard liquid-glass" href="#workshop">
+        <span><strong>Workshop records</strong><small>See repair history and before-and-after photos.</small></span>
+        <span aria-hidden="true">&#8594;</span>
+      </a>
+    </section>
+  </div>
+</div>
+<div id="report" hidden class="card">
+  <div><p class="kicker" id="source"></p><h2 id="fault"></h2><p id="evidence"></p>
+  <strong>Part to check or replace</strong><p id="partName"></p><p id="process"></p>
+  <h3>Repair process</h3><ol id="steps"></ol></div>
+  <div class="cost"><h3>Replacement options</h3><p id="breakdown"></p>
+  <div class="option-scroll" id="priceTable"><table aria-label="Replacement part comparison">
+  <thead><tr><th scope="col">Brand</th><th scope="col">Quality</th><th scope="col">Part cost</th><th scope="col">What to check</th></tr></thead>
+  <tbody id="options"></tbody></table></div>
+  <p class="small">Illustrative INR ranges. Confirm the exact model, part compatibility and shop quote before buying.</p></div>
+</div></section>
+<section class="intro" id="workshop"><div><p class="kicker" id="eyebrow">WORKSHOP STUDIO</p><h1 id="pageTitle">Repair records</h1><p id="subtitle">Track the work, show what changed, and give customers a clear record of their repair.</p></div><div class="selector studio-only"><label for="jobSelect">Current repair</label><select id="jobSelect"></select></div></section>
+<div id="message" class="notice" role="status" hidden></div>
+<div class="workspace" id="workspace">
+<section class="evidence card"><div class="card-top"><div><p class="kicker" id="jobCode"></p><h2 id="jobTitle"></h2></div><span class="status" id="jobStatus"></span></div>
+<div id="comparison" class="comparison">
+<div id="photoBase" class="photo photo-base chair-after" role="img" aria-label="After repair"></div>
+<div id="photoOverlay" class="photo photo-overlay chair-before" role="img" aria-label="Before repair"></div>
+<div class="divider" aria-hidden="true"><span>‹ ›</span></div>
+<span class="tag before">BEFORE</span><span class="tag after">AFTER</span>
+<input id="slider" type="range" min="0" max="100" value="50" aria-label="Reveal the original photo">
+</div>
+<div id="noPhotos" class="empty" hidden>Upload a before and an after photo to compare them here.</div>
+<div class="evidence-footer"><p id="photoCaption">Drag the slider to compare.</p><button class="quiet studio-only" id="addPhotos">Edit photos</button></div></section>
+<aside class="trail card"><div class="card-top"><div><h2>Repair timeline</h2><p class="small" id="timelineCount"></p></div><button id="addUpdate" class="quiet compact studio-only">+ Update</button></div><ol id="timeline"></ol></aside>
+</div>
+</main>
+<dialog id="repairDialog"><form id="repairForm"><h2>New repair</h2><label>Item name<input name="title" maxlength="80" required placeholder="e.g. Walnut dining chair"></label><label>Reported issue<textarea name="issue" maxlength="320" required placeholder="Describe what needs fixing"></textarea></label><div class="dialog-actions"><button class="quiet cancel" type="button">Cancel</button><button class="primary" type="submit">Create repair</button></div></form></dialog>
+<dialog id="updateDialog"><form id="updateForm"><h2>Add update</h2><label>Stage<select name="stage"><option>Inspection</option><option>In progress</option><option>Ready for pickup</option><option>Picked up</option><option>Checked in</option></select></label><label>Technician note<textarea name="note" maxlength="480" required></textarea></label><label>Parts replaced <span class="small">(optional)</span><input name="parts" maxlength="120"></label><div class="dialog-actions"><button class="quiet cancel" type="button">Cancel</button><button class="primary" type="submit">Save update</button></div></form></dialog>
+<dialog id="photoDialog"><form id="photoForm"><h2>Edit comparison photos</h2><p class="small">Choose at least one photo. Existing photos stay in place if left empty.</p><label>Before photo<input type="file" name="before" accept="image/*"></label><label>After photo<input type="file" name="after" accept="image/*"></label><p id="photoError" role="alert" hidden></p><div class="dialog-actions"><button class="quiet cancel" type="button">Cancel</button><button class="primary" type="submit">Save photos</button></div></form></dialog>
+<dialog id="shareDialog"><form id="shareForm"><h2>Share repair</h2><p class="small">This read-only link captures the repair as it looks now. Anyone who can open this site and has the link can read it.</p><label>Customer link<input name="link" readonly></label><p id="shareMessage" role="status"></p><div class="dialog-actions"><button class="quiet cancel" type="button">Close</button><button class="primary" type="submit">Copy link</button></div></form></dialog>
+<dialog id="accountDialog" aria-labelledby="accountHeading">
+  <form id="accountForm">
+    <div class="accountTitle"><h2 id="accountHeading">Sign in to FixTrail</h2><button type="button" id="closeAccount" class="quiet" aria-label="Close sign in">&#215;</button></div>
+    <label id="accountNameField" hidden>Name<input name="name" autocomplete="name" maxlength="60"></label>
+    <label>Email<input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+    <p id="accountError" role="alert"></p>
+    <button class="primary" id="accountSubmit" type="submit">Sign in</button>
+    <button class="quiet" id="switchAccountMode" type="button">New to FixTrail? Create an account</button>
+  </form>
+</dialog>
+</body>
+</html>
+
+
